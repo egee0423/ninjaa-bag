@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduGuide Mongolia — Их Сургууль, Элсэлт ба Тэтгэлгийн Хөтөч Портал</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. AUDIENCE & LANGUAGE BAR -->
+  <div class="audience-bar">
+    <div class="container audience-bar-inner">
+      <div class="audience-links">
+        <span data-i18n="top_loc">🏛️ Монгол Улс, Улаанбаатар хот</span>
+        <a href="https://eyesh.eec.mn" target="_blank" rel="noopener noreferrer" data-i18n="top_eec">БҮТ ЭЕШ (eyesh.eec.mn) ↗</a>
+        <a href="https://elf.gov.mn" target="_blank" rel="noopener noreferrer" data-i18n="top_elf">Боловсролын Зээлийн Сан ↗</a>
+        <a href="https://admission.ufe.edu.mn" target="_blank" rel="noopener noreferrer" data-i18n="top_ufe">СЭЗИС Элсэлт ↗</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-mn" onclick="setLang('mn')">🇲🇳 МОН</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 ENG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. UNIVERSITY CREST HEADER -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="uni-brand">
+        <svg class="crest-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4L56 14V32C56 46.5 45.5 56.5 32 60C18.5 56.5 8 46.5 8 32V14L32 4Z" fill="#0B2447" stroke="#C89D28" stroke-width="3"/>
+          <path d="M20 26L32 20L44 26L32 32L20 26Z" fill="#C89D28"/>
+          <path d="M24 30V38C24 38 28 41 32 41C36 41 40 38 40 38V30" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-titles">
+          <span class="uni-name">EDUGUIDE MONGOLIA</span>
+          <span class="uni-motto" data-i18n="motto">Элсэлт • Тэтгэлэг • Академик Хөтөч</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#quiz-sec" data-nav="quiz-sec" data-i18n="nav_quiz">Мэргэжил сонгох тест</a>
+        <a href="#guides-sec" data-nav="guides-sec" data-i18n="nav_guides">Тэтгэлэг авах заавар</a>
+        <a href="#universities-sec" data-nav="universities-sec" data-i18n="nav_uni">Их сургуулиуд</a>
+        <a href="#majors-sec" data-nav="majors-sec" data-i18n="nav_majors">Хөтөлбөрүүд</a>
+        <a href="#guides-sec" class="apply-btn" data-i18n="nav_cta">Элсэлтийн Журам</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()" data-i18n="menu_btn">
+        ☰ Цэс
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="#quiz-sec" onclick="toggleMobileMenu(false)" data-i18n="nav_quiz">Мэргэжил сонгох тест</a>
+    <a href="#guides-sec" onclick="toggleMobileMenu(false)" data-i18n="nav_guides">Тэтгэлэг авах заавар</a>
+    <a href="#universities-sec" onclick="toggleMobileMenu(false)" data-i18n="nav_uni">Их сургуулиуд</a>
+    <a href="#majors-sec" onclick="toggleMobileMenu(false)" data-i18n="nav_majors">Хөтөлбөрүүд</a>
+    <a href="#guides-sec" class="apply-btn" onclick="toggleMobileMenu(false)" data-i18n="nav_cta">Элсэлтийн Журам</a>
+  </nav>
+
+  <!-- 3. UNIVERSITY CAMPUS HERO BANNER -->
+  <section class="campus-hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-kicker" data-i18n="hero_kicker">2026–2027 Хичээлийн жилийн элсэлт ба тэтгэлэг</div>
+        <h1 data-i18n="hero_title">Их Сургууль ба <span>Тэтгэлгийн</span> Нэгдсэн Хөтөч Портал</h1>
+        <p data-i18n="hero_desc">МУИС, ШУТИС, АШУҮИС, СЭЗИС болон Засгийн газрын 100% тэтгэлэг (Илгээлт-2100, БЗС, MEXT, GKS)-т өргөдөл гаргах алхам алхмаар заавар, жишиг босго оноо.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary-gold" onclick="document.getElementById('quiz-sec').scrollIntoView({behavior:'smooth'})" data-i18n="btn_quiz">🧭 Holland RIASEC Тест Өгөх</button>
+          <button type="button" class="btn-outline-white" onclick="document.getElementById('guides-sec').scrollIntoView({behavior:'smooth'})" data-i18n="btn_guide">Тэтгэлэг Авах Заавар</button>
+        </div>
+      </div>
+
+      <!-- EMBEDDED SCORE PORTAL BOX -->
+      <div class="portal-box">
+        <h3 data-i18n="calc_title">📊 ЭЕШ Босго Оноо Шалгах</h3>
+        <div class="sub" data-i18n="calc_sub">БҮТ-ийн жишгээр: Суурь (70%) + Дагалдах (30%)</div>
+        <div class="calc-inputs">
+          <div>
+            <label for="coreScore" data-i18n="core_lbl">Суурь хичээл (70%)</label>
+            <input type="number" id="coreScore" value="620" min="200" max="800" step="1" oninput="calcEyesh()">
+          </div>
+          <div>
+            <label for="secScore" data-i18n="sec_lbl">Дагалдах хичээл (30%)</label>
+            <input type="number" id="secScore" value="580" min="200" max="800" step="1" oninput="calcEyesh()">
+          </div>
+        </div>
+        <div class="preset-row">
+          <span class="preset-lbl" data-i18n="calc_presets">Жишиг оноо:</span>
+          <button type="button" class="preset-pill num-tabular" onclick="applyScorePreset(460, 440)">450</button>
+          <button type="button" class="preset-pill num-tabular" onclick="applyScorePreset(530, 500)">520</button>
+          <button type="button" class="preset-pill num-tabular" onclick="applyScorePreset(630, 600)">620</button>
+          <button type="button" class="preset-pill num-tabular" onclick="applyScorePreset(730, 700)">720</button>
+        </div>
+        <button type="button" class="btn-primary-gold" style="width:100%;" onclick="filterAndJumpEligible()" data-i18n="calc_btn">Тохирох Сургууль Шүүх ↓</button>
+        <div class="calc-out" id="eyeshResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. UNIVERSITY STATS RIBBON -->
+  <div class="container stats-ribbon-wrap">
+    <div class="stats-ribbon">
+      <div class="stat-cell">
+        <span class="stat-num">RIASEC</span>
+        <span class="stat-label" data-i18n="st1">Олон улсын мэргэжил сонголтын сорил</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">420–550+</span>
+        <span class="stat-label" data-i18n="st2">Их дээд сургуулийн жишиг босго оноо</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">100%</span>
+        <span class="stat-label" data-i18n="st3">8 төрлийн дотоод, гадаадын тэтгэлэг</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">2026–2027</span>
+        <span class="stat-label" data-i18n="st4">Элсэлтийн үндсэн цаглабар</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MAIN CONTENT -->
+  <main class="container main-content">
+    <!-- GLOBAL SEARCH -->
+    <div class="uni-search">
+      <label for="searchInput" class="sr-only" data-i18n="search_aria">Хөтөлбөр, их сургууль эсвэл тэтгэлэг хайх</label>
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" oninput="handleSearch()" placeholder="Хөтөлбөр, их сургууль эсвэл тэтгэлэг хайх (Жишээ: МУИС, ХААИС, МГТИС, Этүгэн, MEXT)..." aria-label="Хөтөлбөр, их сургууль эсвэл тэтгэлэг хайх">
+        <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" data-i18n="search_clear">Цэвэрлэх</button>
+      </div>
+      <div class="search-dropdown" id="searchResults" aria-live="polite"></div>
+    </div>
+
+    <!-- TOP ROW: HOLLAND RIASEC + STICKY INSTITUTIONAL SIDEBAR -->
+    <section id="quiz-sec" class="section-block assessment-grid">
+      <div>
+        <div class="sec-header">
+          <h2 data-i18n="riasec_title">🧭 Мэргэжил Сонгох Жинхэнэ Тест (Holland RIASEC)</h2>
+          <span data-i18n="riasec_tag">12 Асуулттай Сэтгэл Зүйн Сорил</span>
+        </div>
+        <div class="riasec-box" id="riasecContainer"></div>
+      </div>
+
+      <aside class="sticky-sidebar">
+        <div class="sidebar-box">
+          <h3 data-i18n="sb_news_title">📢 Элсэлтийн Чухал Зар</h3>
+          <div class="news-item">
+            <span class="news-date" data-i18n="n1_date">2-р сар – 4-р сар</span>
+            <strong data-i18n="n1_t">Зуны ЭЕШ-ын цахим бүртгэл</strong>
+            <p data-i18n="n1_d">БҮТ-ийн eyesh.eec.mn цахим хуудсаар улсын хэмжээнд бүртгэнэ.</p>
+          </div>
+          <div class="news-item">
+            <span class="news-date" data-i18n="n2_date">4-р сар – 5-р сар</span>
+            <strong data-i18n="n2_t">Японы Засгийн Газрын MEXT тэтгэлэг</strong>
+            <p data-i18n="n2_d">Японы Элчин сайдын яаманд бакалавр, коосэн хөтөлбөрийн материал авна.</p>
+          </div>
+          <div class="news-item">
+            <span class="news-date" data-i18n="n3_date">6-р сарын сүүл – 7-р сар</span>
+            <strong data-i18n="n3_t">Их сургуулиудын элсэлт ба Илгээлт-2100</strong>
+            <p data-i18n="n3_d">МУИС, ШУТИС, АШУҮИС, СЭЗИС-ийн хуваарь сонголт болон БЗС-гийн бүртгэл явагдана.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3 data-i18n="sb_riasec_info">📘 RIASEC 6 Хэв Шинж</h3>
+          <p style="font-size:12px; color:#5a6577; margin-bottom:10px;" data-i18n="sb_riasec_desc">
+            Жон Холландын (John Holland) онолоор хүний ажил мэргэжлийн сонирхлыг 6 үндсэн хэв шинжид хуваадаг:
+          </p>
+          <div class="riasec-legend">
+            <div data-i18n="r_leg_r"><strong>R</strong> — Realistic (Инженер, Техник)</div>
+            <div data-i18n="r_leg_i"><strong>I</strong> — Investigative (Шинжлэх ухаан, IT, Анагаах)</div>
+            <div data-i18n="r_leg_a"><strong>A</strong> — Artistic (Архитектур, Дизайн, Медиа)</div>
+            <div data-i18n="r_leg_s"><strong>S</strong> — Social (Багш, Эрүүл мэнд, Нийгэм)</div>
+            <div data-i18n="r_leg_e"><strong>E</strong> — Enterprising (Бизнес, Санхүү, Манлайлал)</div>
+            <div data-i18n="r_leg_c"><strong>C</strong> — Conventional (НББ, Дата, Банк)</div>
+          </div>
+        </div>
+
+        <div class="sidebar-box disclaimer-box">
+          <h3 data-i18n="sb_disc_title">ℹ️ Мэдээллийн эх сурвалж</h3>
+          <p data-i18n="sb_disc_body" style="margin-bottom:8px;">
+            Энэхүү портал нь мэдээлэл лавлагааны хөтөч бөгөөд сургууль бүрийн факультет, хөтөлбөрөөс хамааран босго оноо ба төлбөр жил бүр шинэчлэгддэг. Эцсийн журмыг албан ёсны сайтаас нь заавал шалгана уу.
+          </p>
+          <strong data-i18n="sb_updated">Сүүлд шинэчилсэн: 2026 оны хавар</strong>
+        </div>
+      </aside>
+    </section>
+
+    <!-- STEP-BY-STEP SCHOLARSHIP GUIDE (FULL WIDTH) -->
+    <section id="guides-sec" class="section-block">
+      <div class="sec-header">
+        <h2 data-i18n="guide_title">Тэтгэлэг Авах Алхам Алхмаар Заавар</h2>
+        <span data-i18n="guide_tag">8 Тэтгэлэг • Товч хураангуй ба Чекист</span>
+      </div>
+      <div class="filter-row" id="guideFilters" style="margin-bottom:14px;"></div>
+      <div class="tabs-row" id="guideTabs" role="tablist"></div>
+      <div class="guide-card" id="guidePanel" role="tabpanel"></div>
+    </section>
+
+    <!-- UNIVERSITIES DIRECTORY (FULL WIDTH 3-COL GRID) -->
+    <section id="universities-sec" class="section-block">
+      <div class="sec-header">
+        <h2 data-i18n="uni_title">Монгол ба Гадаадын Их Сургуулиуд</h2>
+        <span data-i18n="uni_tag">Жишиг босго оноо ба элсэлтийн холбоос</span>
+      </div>
+      <div class="uni-toolbar">
+        <div class="filter-row" id="uniFilters"></div>
+        <div class="sort-wrap">
+          <label for="uniSortSelect" data-i18n="sort_lbl">Эрэмбэлэх:</label>
+          <select id="uniSortSelect" class="sort-select" onchange="setUniSort(this.value)">
+            <option value="default" data-i18n="sort_default">Санал болгох дараалал</option>
+            <option value="asc" data-i18n="sort_asc">Босго оноо: Бага → Их</option>
+            <option value="desc" data-i18n="sort_desc">Босго оноо: Их → Бага</option>
+            <option value="name" data-i18n="sort_name">Нэрээр (А–Я)</option>
+          </select>
+        </div>
+      </div>
+      <div class="uni-list" id="uniGrid"></div>
+    </section>
+
+    <!-- PROGRAMS TABLE (FULL WIDTH) -->
+    <section id="majors-sec" class="section-block">
+      <div class="sec-header">
+        <h2 data-i18n="maj_title">Эрэлттэй Мэргэжлийн Хөтөлбөрүүд</h2>
+        <span data-i18n="maj_tag">ЭЕШ-ын шаардлага ба эхлэх цалин</span>
+      </div>
+      <div class="table-wrap">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_prog">Хөтөлбөр</th>
+              <th data-i18n="th_core">Суурь (70%)</th>
+              <th data-i18n="th_sec">Дагалдах (30%)</th>
+              <th data-i18n="th_unis">Гол сургуулиуд</th>
+              <th data-i18n="th_sal">Жишиг эхлэх цалин</th>
+            </tr>
+          </thead>
+          <tbody id="majorsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING COMPARE TRAY -->
+  <div class="compare-tray" id="compareTray" aria-live="polite">
+    <div class="compare-chips" id="compareChips"></div>
+    <div class="compare-actions">
+      <button type="button" class="btn-primary-gold" style="padding:7px 14px; font-size:12.5px;" onclick="openCompareModal()" data-i18n="compare_btn">⚖️ Харьцуулах</button>
+      <button type="button" class="btn-outline-white" style="padding:7px 12px; font-size:12px;" onclick="clearCompare()" data-i18n="compare_clear">Цэвэрлэх</button>
+    </div>
+  </div>
+
+  <!-- MODAL DIALOG (UNIVERSITY DETAILS & COMPARISON) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <div id="modalSubtitle" style="font-size:13px; color:#64748b; margin-top:4px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Top" aria-label="Back to top">↑</button>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>EDUGUIDE MONGOLIA</h4>
+          <p style="font-size:13px; color:#94a3b8;" data-i18n="f_desc">Их сургуулийн элсэлт, ЭЕШ-ын тооцоолуур болон Засгийн газрын тэтгэлэг авах алхам алхмаар заавар бүхий лавлагааны портал.</p>
+        </div>
+        <div>
+          <h4 data-i18n="f_links">Албан Ёсны Порталууд</h4>
+          <a href="https://eyesh.eec.mn" target="_blank" rel="noopener noreferrer" data-i18n="f_eec">Боловсролын Үнэлгээний Төв (eec.mn) ↗</a>
+          <a href="https://elf.gov.mn" target="_blank" rel="noopener noreferrer" data-i18n="f_elf">Боловсролын Зээлийн Сан (elf.gov.mn) ↗</a>
+          <a href="https://elselt.num.edu.mn" target="_blank" rel="noopener noreferrer" data-i18n="f_num">МУИС Элсэлтийн систем ↗</a>
+          <a href="https://admission.ufe.edu.mn" target="_blank" rel="noopener noreferrer" data-i18n="f_ufe">СЭЗИС Элсэлтийн систем ↗</a>
+        </div>
+        <div>
+          <h4 data-i18n="f_schol">Тэтгэлгийн Эх Сурвалж</h4>
+          <a href="https://www.mn.emb-japan.go.jp" target="_blank" rel="noopener noreferrer" data-i18n="f_mext">MEXT — Японы ЭСЯ ↗</a>
+          <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener noreferrer" data-i18n="f_gks">GKS — БНСУ-ын Засгийн газар ↗</a>
+          <a href="https://mn.usembassy.gov" target="_blank" rel="noopener noreferrer" data-i18n="f_ful">Fulbright — АНУ-ын ЭСЯ ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="f_copy">© 2026 EduGuide Mongolia • Лавлагааны нэгдсэн портал.</div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
