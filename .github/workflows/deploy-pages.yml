@@ -35,7 +35,7 @@ jobs:
       - name: Build site
         working-directory: eduguide-mongolia-github
         run: |
-          npm install --no-package-lock
+          npm install --no-package-lock --legacy-peer-deps
           npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
